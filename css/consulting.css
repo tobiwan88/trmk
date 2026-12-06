@@ -41,7 +41,7 @@
 /* -------- Radio map -------- */
 .radio-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.btn[aria-pressed="true"] { background: var(--phos); border-color: var(--phos); color: var(--night); }
+.btn[aria-pressed="true"] { background: #FFB703; border-color: #E5A400; color: #22182C; font-weight: 600; }
 .radio-card {
   border: 1px solid var(--hair);
   border-radius: 4px;
@@ -92,9 +92,9 @@
   position: relative;
   font-family: var(--font-mono);
   font-size: 13px;
-  font-weight: 500;
-  color: var(--night);
-  background: var(--phos);
+  font-weight: 600;
+  color: #22182C;
+  background: #FFB703;
   border-radius: 3px;
   padding: 10px 12px;
   line-height: 1;

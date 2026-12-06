@@ -7,7 +7,8 @@
   <meta name="description" content="Tobias R.M.K. Meyer builds small devices that listen: energy-harvesting radios, railway sensors and now bioacoustic forest sensors. Embedded engineer in Munich, climber, cyclist and vegan cook." data-i18n-content="meta.description">
   <meta name="robots" content="index,follow">
   <meta name="author" content="Tobias R.M.K. Meyer">
-  <meta name="theme-color" content="#12111d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F6F2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16101F">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -31,15 +32,18 @@
   <!-- Canonical & language -->
   <link rel="canonical" href="https://www.trmk.de/">
   <meta name="color-scheme" content="light dark">
-  <link rel="alternate" hreflang="en" href="https://www.trmk.de/index.html">
-  <link rel="alternate" hreflang="de" href="https://www.trmk.de/index.html">
-  <link rel="alternate" hreflang="x-default" href="https://www.trmk.de/index.html">
+  <link rel="alternate" hreflang="en" href="https://www.trmk.de/">
+  <link rel="alternate" hreflang="de" href="https://www.trmk.de/?lang=de">
+  <link rel="alternate" hreflang="x-default" href="https://www.trmk.de/">
 
-  <!-- Feeds -->
+  <!-- Feeds & AI / LLM discovery -->
   <link rel="alternate" type="application/rss+xml" title="Blog (English)" href="https://www.trmk.de/blog/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="Blog (Deutsch)" href="https://www.trmk.de/blog/feed-de.xml">
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="https://www.trmk.de/llms.txt">
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://www.trmk.de/llms-full.txt">
 
   <!-- Favicons & PWA -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -47,8 +51,8 @@
   <link rel="manifest" href="/manifest.webmanifest">
 
   <!-- Preload primary fonts -->
-  <link rel="preload" href="./fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="./css/fonts.css">
@@ -76,6 +80,7 @@
       "@id": "https://www.trmk.de/#website",
       "url": "https://www.trmk.de/",
       "name": "Tobias R.M.K. Meyer",
+      "alternateName": "TRMK",
       "inLanguage": [
         "en",
         "de"
@@ -102,6 +107,7 @@
       "@id": "https://www.trmk.de/#person",
       "name": "Tobias Raphael Maria Karl Meyer",
       "alternateName": [
+        "TRMK",
         "T.R.M.K. Meyer",
         "Tobias Meyer"
       ],
@@ -157,6 +163,7 @@
       "sameAs": [
         "https://de.linkedin.com/in/tobias-meyer-07413656",
         "https://github.com/tobiwan88",
+        "https://x.com/trmkmeyer",
         "https://www.strava.com/athletes/29812823",
         "https://www.instagram.com/the_tobi_wan88/"
       ]
@@ -173,9 +180,19 @@
 <!-- ============== NAV ============== -->
 <nav class="site-nav" role="navigation" aria-label="Main navigation">
   <div class="wrap inner">
-    <a href="#home" class="nav-logo">
-      <span class="led" aria-hidden="true"></span>
-      <span>T.R.M.K / MEYER</span>
+    <a href="#home" class="nav-logo" aria-label="TRMK — Tobias R.M.K. Meyer">
+      <svg viewBox="0 0 640 160" role="img" aria-hidden="true">
+        <path fill="currentColor" d="M 24 28 H 136 V 54 H 94 V 132 H 66 V 54 H 24 Z"/>
+        <path fill="currentColor" d="M 156 28 H 222 C 246 28 260 41 260 61 C 260 76 251 86 236 90 L 264 132 H 231 L 207 94 H 184 V 132 H 156 Z M 184 52 V 72 H 217 C 227 72 232 68 232 62 C 232 56 227 52 217 52 Z"/>
+        <path fill="currentColor" d="M 284 28 H 318 L 352 88 L 386 28 H 420 V 132 H 393 V 73 L 361 126 H 343 L 311 73 V 132 H 284 Z"/>
+        <path fill="currentColor" d="M 446 28 H 474 V 132 H 446 Z M 474 72 L 512 42 L 528 60 L 492 80 Z M 474 88 L 492 80 L 528 100 L 512 118 Z"/>
+        <path stroke="#FFB703" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 520 51 L 552 30 H 584"/>
+        <circle cx="592" cy="30" r="11" fill="#FFB703"/>
+        <path stroke="#00A859" stroke-width="6" stroke-linecap="round" fill="none" d="M 510 80 H 584"/>
+        <circle cx="592" cy="80" r="11" fill="#00A859"/>
+        <path stroke="#0077E6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 520 109 L 552 130 H 584"/>
+        <circle cx="592" cy="130" r="11" fill="#0077E6"/>
+      </svg>
     </a>
 
     <ul class="nav-links" id="nav-links" role="list">
@@ -210,16 +227,57 @@
 
 <!-- ============== 00 HERO: the scope ============== -->
 <header class="hero-scope" id="home">
+  <div class="hero-alpine-pop" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="heroRibbonGrad" x1="0" y1="780" x2="1600" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFB703" stop-opacity="0.78"/>
+          <stop offset="50%" stop-color="#FF5D8F" stop-opacity="0.68"/>
+          <stop offset="100%" stop-color="#00A6FB" stop-opacity="0.74"/>
+        </linearGradient>
+        <filter id="heroRibbonBlur" x="-10%" y="-20%" width="120%" height="140%">
+          <feGaussianBlur stdDeviation="26"/>
+        </filter>
+      </defs>
+      <path d="M -100 760 C 320 590, 620 820, 1020 560 C 1280 390, 1440 230, 1700 130"
+            stroke="url(#heroRibbonGrad)" stroke-width="76" stroke-linecap="round" filter="url(#heroRibbonBlur)" opacity="0.46"/>
+      <path d="M -100 772 C 320 602, 620 832, 1020 572 C 1280 402, 1440 242, 1700 142"
+            stroke="url(#heroRibbonGrad)" stroke-width="18" stroke-linecap="round" opacity="0.34"/>
+    </svg>
+  </div>
   <canvas id="cv-hero" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy" id="main-content">
-      <p class="eyebrow">trmk.de <span class="d">·</span> <span data-i18n="home.hero.eyebrow">Munich · embedded engineer</span></p>
-      <h1>Tobias R.M.K.<br>Meyer</h1>
+      <h1 class="hero-brand">
+        <span class="sr-only">TRMK — </span>
+        <svg class="hero-wordmark" viewBox="0 0 640 160" role="img" aria-hidden="true">
+          <path fill="currentColor" d="M 24 28 H 136 V 54 H 94 V 132 H 66 V 54 H 24 Z"/>
+          <path fill="currentColor" d="M 156 28 H 222 C 246 28 260 41 260 61 C 260 76 251 86 236 90 L 264 132 H 231 L 207 94 H 184 V 132 H 156 Z M 184 52 V 72 H 217 C 227 72 232 68 232 62 C 232 56 227 52 217 52 Z"/>
+          <path fill="currentColor" d="M 284 28 H 318 L 352 88 L 386 28 H 420 V 132 H 393 V 73 L 361 126 H 343 L 311 73 V 132 H 284 Z"/>
+          <path fill="currentColor" d="M 446 28 H 474 V 132 H 446 Z M 474 72 L 512 42 L 528 60 L 492 80 Z M 474 88 L 492 80 L 528 100 L 512 118 Z"/>
+          <path stroke="#FFB703" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 520 51 L 552 30 H 584"/>
+          <circle cx="592" cy="30" r="10.5" fill="#FFB703"/>
+          <circle cx="592" cy="30" r="4" fill="var(--night)"/>
+          <path stroke="#00A859" stroke-width="5.5" stroke-linecap="round" fill="none" d="M 510 80 H 584"/>
+          <circle cx="592" cy="80" r="10.5" fill="#00A859"/>
+          <circle cx="592" cy="80" r="4" fill="var(--night)"/>
+          <path stroke="#0077E6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 520 109 L 552 130 H 584"/>
+          <circle cx="592" cy="130" r="10.5" fill="#0077E6"/>
+          <circle cx="592" cy="130" r="4" fill="var(--night)"/>
+        </svg>
+        <span class="hero-fullname">Tobias Raphael Maria Karl Meyer</span>
+      </h1>
+      <ul class="hero-tags" aria-label="Focus areas">
+        <li data-i18n="home.hero.k1">Embedded &amp; Ultra-Low-Power</li>
+        <li data-i18n="home.hero.k2">Zephyr RTOS Contributor</li>
+        <li data-i18n="home.hero.k3">AI-Native · All Software Layers</li>
+        <li data-i18n="home.hero.k4">Product Builder</li>
+      </ul>
       <p class="lede" data-i18n="home.hero.lede">For more than ten years I've built small devices that listen: to radio, to railway tracks, and now to forests. Each one hears a quieter signal than the last.</p>
 
       <p class="now">
         <img src="./pictures/me/professional.webp" alt="" width="36" height="36" loading="eager" fetchpriority="high" onerror="this.remove()">
-        <span><span class="tag-now" data-i18n="home.hero.nowTag">● NOW</span>&nbsp; <b>Senior Embedded AI Engineer @ Hula Earth</b> · <span data-i18n="home.hero.nowText">owning the BIoT device, from supplier to firmware</span></span>
+        <span><span class="tag-now" data-i18n="home.hero.nowTag">● NOW</span>&nbsp; <b>Senior Embedded AI Engineer @ <a href="https://hula.earth/" target="_blank" rel="noopener noreferrer">Hula Earth</a></b> · <span data-i18n="home.hero.nowText">owning the BIoT device, from supplier to firmware</span></span>
       </p>
 
       <div class="controls">
@@ -247,7 +305,7 @@
     <div class="chain">
       <!-- EnOcean -->
       <article class="signal">
-        <div class="meta"><b>Signal 01</b><span>EnOcean · 2010–2020</span></div>
+        <div class="meta"><b>Signal 01</b><span><a href="https://www.enocean.com" target="_blank" rel="noopener noreferrer">EnOcean</a> · 2010–2020</span></div>
         <div class="stage">
           <canvas id="cv-enocean" role="img" aria-label="A wall switch sends radio rings across the room to light a lamp" data-i18n-aria="home.chain.enocean.aria">A wall switch sends radio rings across the room to light a lamp</canvas>
           <div class="hud" aria-hidden="true"><i></i>RF · 868 MHz</div>
@@ -263,7 +321,7 @@
 
       <!-- KONUX -->
       <article class="signal">
-        <div class="meta"><b>Signal 02</b><span>KONUX · 2020–2026</span></div>
+        <div class="meta"><b>Signal 02</b><span><a href="https://www.konux.com" target="_blank" rel="noopener noreferrer">KONUX</a> · 2020–2026</span></div>
         <div class="stage">
           <canvas id="cv-konux" role="img" aria-label="A train passes a trackside sensor and its axles show up as bursts in a vibration trace" data-i18n-aria="home.chain.konux.aria">A train passes a trackside sensor and its axles show up as bursts in a vibration trace</canvas>
           <div class="hud" aria-hidden="true"><i></i>Vibration · trackside</div>
@@ -279,7 +337,7 @@
 
       <!-- Hula Earth -->
       <article class="signal current">
-        <div class="meta"><b>Signal 03</b><span data-i18n="home.chain.hula.when">Hula Earth · since 2026</span></div>
+        <div class="meta"><b>Signal 03</b><span><a href="https://hula.earth/" target="_blank" rel="noopener noreferrer">Hula Earth</a> · <span data-i18n="home.chain.hula.when">since 2026</span></span></div>
         <div class="stage">
           <canvas id="cv-hula" role="img" aria-label="A scrolling spectrogram from 0 to 10 kilohertz where bird calls appear as bright traces" data-i18n-aria="home.chain.hula.aria">A scrolling spectrogram from 0 to 10 kilohertz where bird calls appear as bright traces</canvas>
           <div class="hud r" aria-hidden="true"><i></i>Audio · 0–10 kHz</div>
@@ -300,6 +358,7 @@
         <span class="chip hot">Zephyr RTOS</span>
         <span class="chip hot">Ultra-low power</span>
         <span class="chip hot">Edge AI / TinyML</span>
+        <span class="chip hot">AI-Native Workflows</span>
         <span class="chip">C</span>
         <span class="chip">C++</span>
         <span class="chip">Python</span>
@@ -356,6 +415,12 @@
           <h3 data-i18n-html="home.life.rock.title">Read the wall, <em>then move</em></h3>
           <p class="txt" data-i18n="home.life.rock.text">Bouldering is debugging with your whole body: observe, hypothesise, commit. Up in the Wetterstein and Karwendel the same habit becomes careful risk assessment. Last big one: Ortler, 3,905 m.</p>
           <p class="stat" id="c-stat" aria-live="polite"></p>
+          <button class="proof" id="proof-rock" type="button" aria-disabled="true" data-srcs="./pictures/me/afk/climb.webp,./pictures/me/afk/glacier.webp">
+            <span class="print"><img src="./pictures/me/afk/climb.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" onerror="this.closest('.proof').remove()"><i class="fa fa-lock lock" aria-hidden="true"></i></span>
+            <span class="pcap"><span class="when-locked" data-i18n="home.life.rock.proofLocked"></span><span class="when-dev" data-i18n="home.life.rock.proofDev"></span></span>
+            <span class="proof-alt" hidden data-i18n="home.life.rock.alt1"></span>
+            <span class="proof-alt" hidden data-i18n="home.life.rock.alt2"></span>
+          </button>
           <div class="controls"><button class="btn ghost sm" id="c-reset" type="button" data-i18n="home.life.rock.reset">Reset the problem</button></div>
         </div>
         <div class="stage">
@@ -372,6 +437,11 @@
           <p class="txt" data-i18n="home.life.road.text">Isar loops for maintenance, Timmelsjoch and Stelvio for the real meditation. Longest ride so far: Munich → Vienna, 430 km in 16 h 17 min of moving time.</p>
           <div class="sl"><label for="b-pos"><span data-i18n="home.life.road.scrub">Ride the climb</span> <output id="o-pos">0.0 km</output></label><input type="range" id="b-pos" min="0" max="1000" step="1" value="0"></div>
           <p class="stat" id="b-stat" aria-live="polite"></p>
+          <button class="proof" id="proof-road" type="button" aria-disabled="true" data-srcs="./pictures/me/afk/timmelsjoch.webp">
+            <span class="print"><img src="./pictures/me/afk/timmelsjoch.webp" alt="" width="1200" height="898" loading="lazy" decoding="async" onerror="this.closest('.proof').remove()"><i class="fa fa-lock lock" aria-hidden="true"></i></span>
+            <span class="pcap"><span class="when-locked" data-i18n="home.life.road.proofLocked"></span><span class="when-dev" data-i18n="home.life.road.proofDev"></span></span>
+            <span class="proof-alt" hidden data-i18n="home.life.road.alt1"></span>
+          </button>
           <div class="controls">
             <button class="btn sm" id="b-ride" type="button" data-i18n="home.life.road.ride">Ride it</button>
             <a class="more" href="https://www.strava.com/athletes/29812823" target="_blank" rel="noopener noreferrer">Strava →</a>
@@ -401,6 +471,11 @@
             <a class="more" href="https://www-fallback.instagram.com/cafe.tobi.88/" target="_blank" rel="noopener noreferrer">Café Tobi →</a>
           </div>
           <p class="stat" id="pz-stat" aria-live="polite"></p>
+          <button class="proof" id="proof-cook" type="button" aria-disabled="true" data-srcs="./pictures/me/afk/pizza.webp">
+            <span class="print"><img src="./pictures/me/afk/pizza.webp" alt="" width="768" height="1024" loading="lazy" decoding="async" onerror="this.closest('.proof').remove()"><i class="fa fa-lock lock" aria-hidden="true"></i></span>
+            <span class="pcap"><span class="when-locked" data-i18n="home.life.cook.proofLocked"></span><span class="when-dev" data-i18n="home.life.cook.proofDev"></span></span>
+            <span class="proof-alt" hidden data-i18n="home.life.cook.alt1"></span>
+          </button>
         </div>
         <div class="stage">
           <canvas id="cv-pizza" role="img" aria-label="A pizza you can top and bake" data-i18n-aria="home.life.cook.aria">A pizza you can top and bake</canvas>
@@ -439,18 +514,18 @@
     </div>
 
     <div class="strip photo-grid" role="list">
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p1.webp" alt="Colorful parrot in natural habitat · Monteverde, Costa Rica 2024" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p2.webp" alt="Monkey in the wild · Sigiriya, Sri Lanka 2023" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p3.webp" alt="Mountain hut in Stubaital, Austria 2024" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p4.webp" alt="Dolomites, Italy 2025" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p5.webp" alt="Iceland landscape, Reykjanes 2024" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p6.webp" alt="Timmelsjoch mountain pass 2025" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p7.webp" alt="Lofoten islands, Norway 2023" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p8.webp" alt="Atlas mountains, Morocco 2024" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p9.webp" alt="Glacier at Zugspitze 2025" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p10.webp" alt="Travel photography" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p11.webp" alt="Travel photography" loading="lazy"></div>
-      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p12.webp" alt="Travel photography" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p1.webp" alt="Scarlet macaw in profile, bright red feathers against green foliage" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p2.webp" alt="Young howler monkey peering out through the leaves of a tree" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p3.webp" alt="Weathered alpine hut with a shingle roof on a sunny meadow, mountain ranges behind" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p4.webp" alt="Close-up of an iguana, head raised, against a soft blue background" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p5.webp" alt="Black and white shot of a vulture landing on a ruined stone wall" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p6.webp" alt="Blue man o' war washed up on black volcanic sand" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p7.webp" alt="Mount Fuji with a snow-capped peak across the lake, reeds and bare branches in the foreground" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p8.webp" alt="Young deer looking at the camera, forest behind" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p9.webp" alt="Alpine ibex stepping over rocks, snowfield behind" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p10.webp" alt="Snow-covered glacier summit under a deep blue sky" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p11.webp" alt="Rows of weathered bronze lanterns in a Japanese temple garden" loading="lazy"></div>
+      <div class="ph" role="listitem" tabindex="0"><img src="./pictures/p12.webp" alt="Rooftops of Porto at dusk with the Dom Luís I bridge in the distance" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -494,12 +569,13 @@
         <p class="battery" id="battery" aria-live="off"></p>
       </div>
       <div class="links">
-        <a href="mailto:tobias.meyer@trmk.de">tobias.meyer@trmk.de <span>E-Mail</span></a>
-        <a href="https://de.linkedin.com/in/tobias-meyer-07413656" target="_blank" rel="me noopener noreferrer">LinkedIn <span>Work</span></a>
-        <a href="https://github.com/tobiwan88" target="_blank" rel="me noopener noreferrer">GitHub <span>Code</span></a>
-        <a href="https://www.strava.com/athletes/29812823" target="_blank" rel="me noopener noreferrer">Strava <span>Rides</span></a>
-        <a href="https://www.instagram.com/the_tobi_wan88/" target="_blank" rel="me noopener noreferrer">Instagram <span>Photos</span></a>
-        <a href="https://www-fallback.instagram.com/cafe.tobi.88/" target="_blank" rel="me noopener noreferrer">Café Tobi <span>Food</span></a>
+        <a href="mailto:tobias.meyer@trmk.de"><span class="link-name"><i class="fa-solid fa-envelope" aria-hidden="true"></i>tobias.meyer@trmk.de</span> <span class="link-tag">E-Mail</span></a>
+        <a href="https://de.linkedin.com/in/tobias-meyer-07413656" target="_blank" rel="me noopener noreferrer"><span class="link-name"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</span> <span class="link-tag">Work</span></a>
+        <a href="https://github.com/tobiwan88" target="_blank" rel="me noopener noreferrer"><span class="link-name"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</span> <span class="link-tag">Code</span></a>
+        <a href="https://x.com/trmkmeyer" target="_blank" rel="me noopener noreferrer"><span class="link-name"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</span> <span class="link-tag">@trmkmeyer</span></a>
+        <a href="https://www.strava.com/athletes/29812823" target="_blank" rel="me noopener noreferrer"><span class="link-name"><i class="fa-brands fa-strava" aria-hidden="true"></i>Strava</span> <span class="link-tag">Rides</span></a>
+        <a href="https://www.instagram.com/the_tobi_wan88/" target="_blank" rel="me noopener noreferrer"><span class="link-name"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</span> <span class="link-tag">Photos</span></a>
+        <a href="https://www-fallback.instagram.com/cafe.tobi.88/" target="_blank" rel="me noopener noreferrer"><span class="link-name"><i class="fa-solid fa-utensils" aria-hidden="true"></i>Café Tobi</span> <span class="link-tag">Food</span></a>
       </div>
     </div>
 

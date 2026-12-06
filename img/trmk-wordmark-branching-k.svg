@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="TRMK Wordmark">
+  <defs>
+    <style>
+      .ink { fill: #22182C; }
+      .node-warm { fill: #FFB703; }
+      .node-bio { fill: #00A859; }
+      .node-cool { fill: #0077E6; }
+      .trace-warm { stroke: #FFB703; }
+      .trace-bio { stroke: #00A859; }
+      .trace-cool { stroke: #0077E6; }
+    </style>
+    <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- T -->
+  <path class="ink" d="M 24 28 H 136 V 54 H 94 V 132 H 66 V 54 H 24 Z"/>
+
+  <!-- R -->
+  <path class="ink" d="M 156 28 H 222 C 246 28 260 41 260 61 C 260 76 251 86 236 90 L 264 132 H 231 L 207 94 H 184 V 132 H 156 Z M 184 52 V 72 H 217 C 227 72 232 68 232 62 C 232 56 227 52 217 52 Z"/>
+
+  <!-- M -->
+  <path class="ink" d="M 284 28 H 318 L 352 88 L 386 28 H 420 V 132 H 393 V 73 L 361 126 H 343 L 311 73 V 132 H 284 Z"/>
+
+  <!-- K (Stem + upper/lower root stubs branching into 3 nodes) -->
+  <path class="ink" d="M 446 28 H 474 V 132 H 446 Z"/>
+  <!-- Upper branch stub from K -->
+  <path class="ink" d="M 474 72 L 512 42 L 528 60 L 492 80 Z"/>
+  <!-- Lower branch stub from K -->
+  <path class="ink" d="M 474 88 L 492 80 L 528 100 L 512 118 Z"/>
+
+  <!-- Signal Traces & Nodes (Embedded x AI) -->
+  <!-- Top Node: Marigold Solar -->
+  <path class="trace-warm" d="M 520 51 L 552 30 H 584" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="node-warm" cx="592" cy="30" r="10" filter="url(#nodeGlow)"/>
+  <circle cx="592" cy="30" r="4" fill="#F7F6F2"/>
+
+  <!-- Middle Node: Botanical Emerald -->
+  <path class="trace-bio" d="M 510 80 H 584" fill="none" stroke-width="5" stroke-linecap="round"/>
+  <circle class="node-bio" cx="592" cy="80" r="10" filter="url(#nodeGlow)"/>
+  <circle cx="592" cy="80" r="4" fill="#F7F6F2"/>
+
+  <!-- Bottom Node: Cobalt Sky -->
+  <path class="trace-cool" d="M 520 109 L 552 130 H 584" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="node-cool" cx="592" cy="130" r="10" filter="url(#nodeGlow)"/>
+  <circle cx="592" cy="130" r="4" fill="#F7F6F2"/>
+</svg>

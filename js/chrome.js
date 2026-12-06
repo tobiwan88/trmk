@@ -13,7 +13,7 @@
     if (!themeToggle) return;
     themeToggle.querySelector('i').className = theme === 'dark' ? 'fa fa-sun' : 'fa fa-moon';
     themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    if (themeMeta) themeMeta.content = theme === 'dark' ? '#12111d' : '#f2ede2';
+    if (themeMeta) themeMeta.content = theme === 'dark' ? '#16101F' : '#F7F6F2';
   }
   applyTheme(document.documentElement.getAttribute('data-theme'));
   if (themeToggle) themeToggle.addEventListener('click', () => {

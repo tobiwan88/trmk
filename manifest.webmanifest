@@ -1,14 +1,20 @@
 {
-  "name": "Tobias R.M.K. Meyer",
-  "short_name": "T.R.M.K Meyer",
-  "description": "Embedded engineer in Munich: small devices that listen, technical advisory, CV and blog.",
+  "name": "TRMK · Tobias R.M.K. Meyer",
+  "short_name": "TRMK",
+  "description": "Embedded & Edge AI engineer in Munich: small devices that listen, technical advisory, CV and blog.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#12111d",
-  "theme_color": "#12111d",
+  "background_color": "#16101F",
+  "theme_color": "#16101F",
   "lang": "en",
   "dir": "ltr",
   "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",

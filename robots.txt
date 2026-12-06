@@ -1,5 +1,7 @@
-# trmk.de: static personal site. Search engines and AI agents are welcome.
-# A plain-text summary for agents lives at https://www.trmk.de/llms.txt
+# trmk.de — Tobias R.M.K. Meyer (TRMK)
+# Search engines and AI / LLM search agents are explicitly welcome.
+# Summary for LLMs:      https://www.trmk.de/llms.txt
+# Full context for LLMs: https://www.trmk.de/llms-full.txt
 
 User-agent: *
 Allow: /
@@ -8,5 +10,26 @@ Disallow: /fastTest/
 Disallow: /blog_entries/
 Disallow: /templates/
 Disallow: /.crossnote/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://www.trmk.de/sitemap.xml

@@ -15,7 +15,7 @@
 
   // -------- theme --------
   const C = {};
-  let G = 1, MONO = 'JetBrains Mono, monospace';
+  let G = 1, MONO = 'Fira Code, monospace';
   function readTheme() {
     const cs = getComputedStyle(document.body), v = n => cs.getPropertyValue(n).trim();
     Object.assign(C, { panel: v('--panel'), rule: v('--hair'), paper: v('--paper'), dim: v('--dim'), phos: v('--phos'), moss: v('--moss') });

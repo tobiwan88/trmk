@@ -96,6 +96,10 @@ const translations = {
       sound: "Sound",
       hero: {
         eyebrow: "Munich · embedded engineer",
+        k1: "Embedded & Ultra-Low-Power",
+        k2: "Zephyr RTOS Contributor",
+        k3: "AI-Native · All Software Layers",
+        k4: "Product Builder",
         lede: "For more than ten years I've built small devices that listen: to radio, to railway tracks, and now to forests. Each one hears a quieter signal than the last.",
         nowTag: "● NOW",
         nowText: "owning the BIoT device, from supplier to firmware",
@@ -124,7 +128,7 @@ const translations = {
           action: "Send a train"
         },
         hula: {
-          when: "Hula Earth · since 2026",
+          when: "since 2026",
           aria: "A scrolling spectrogram from 0 to 10 kilohertz where bird calls appear as bright traces",
           title: "Listening to <em>a forest</em>",
           text: "Self-sufficient bioacoustic sensors record ecosystems, and AI recognises species by their calls. I own the BIoT development and coordinate supplier, product and team. Getting stuff done, a full jack of all trades.",
@@ -145,6 +149,10 @@ const translations = {
         lede: "Different hobbies, same habit: read the problem, respect the constraint, try again. Each channel has something to play with.",
         rock: {
           tag: "Rock · Alpine",
+          proofLocked: "Top out to develop a print",
+          proofDev: "Print developed · open it",
+          alt1: "Rigging a rope on lichen-covered granite, helmet on",
+          alt2: "Selfie on a glacier, rope over the shoulder, snowy peaks behind",
           title: "Read the wall, <em>then move</em>",
           text: "Bouldering is debugging with your whole body: observe, hypothesise, commit. Up in the Wetterstein and Karwendel the same habit becomes careful risk assessment. Last big one: Ortler, 3,905 m.",
           reset: "Reset the problem",
@@ -152,6 +160,9 @@ const translations = {
         },
         road: {
           tag: "Road · Cycle",
+          proofLocked: "Ride to the summit to develop a print",
+          proofDev: "Print developed · open it",
+          alt1: "Selfie in a red helmet at the Timmelsjoch pass sign, mountains behind",
           title: "Every metre under <em>my own power</em>",
           text: "Isar loops for maintenance, Timmelsjoch and Stelvio for the real meditation. Longest ride so far: Munich → Vienna, 430 km in 16 h 17 min of moving time.",
           scrub: "Ride the climb",
@@ -160,6 +171,9 @@ const translations = {
         },
         cook: {
           tag: "Kitchen · Vegan",
+          proofLocked: "Bake the pizza to develop a print",
+          proofDev: "Print developed · open it",
+          alt1: "Holding a homemade pizza with fresh basil on a wooden board",
           title: "Mostly vegan, <em>always experimenting</em>",
           text: "Plant cooking is the more interesting constraint: flavour has to be built, texture has to be earned. Signature: Mapo Tofu. Obsession: pizza dough. Build one.",
           cheese: "Vegan mozzarella",
@@ -495,6 +509,10 @@ consulting: {
       sound: "Ton",
       hero: {
         eyebrow: "München · Embedded Engineer",
+        k1: "Embedded & Ultra-Low-Power",
+        k2: "Zephyr RTOS Contributor",
+        k3: "AI-Native · Alle Software-Ebenen",
+        k4: "Produktentwicklung",
         lede: "Seit über zehn Jahren baue ich kleine Geräte, die zuhören: dem Funk, den Gleisen und jetzt dem Wald. Jedes hört ein leiseres Signal als das davor.",
         nowTag: "● JETZT",
         nowText: "verantwortlich für das BIoT-Gerät, vom Lieferanten bis zur Firmware",
@@ -523,7 +541,7 @@ consulting: {
           action: "Zug schicken"
         },
         hula: {
-          when: "Hula Earth · seit 2026",
+          when: "seit 2026",
           aria: "Ein laufendes Spektrogramm von 0 bis 10 Kilohertz, in dem Vogelrufe als helle Spuren erscheinen",
           title: "Dem <em>Wald</em> zuhören",
           text: "Autarke bioakustische Sensoren nehmen Ökosysteme auf, und KI erkennt Arten an ihren Rufen. Ich verantworte die BIoT-Entwicklung und koordiniere Lieferanten, Produkt und Team. Dinge erledigen, ein echter Hans Dampf in allen Gassen.",
@@ -544,6 +562,10 @@ consulting: {
         lede: "Verschiedene Hobbys, dieselbe Gewohnheit: das Problem lesen, die Grenze respektieren, nochmal versuchen. Jeder Kanal hat etwas zum Spielen.",
         rock: {
           tag: "Fels · Alpin",
+          proofLocked: "Oben ankommen, um den Abzug zu entwickeln",
+          proofDev: "Abzug entwickelt · öffnen",
+          alt1: "Beim Einrichten eines Seils an flechtenbewachsenem Granit, mit Helm",
+          alt2: "Selfie auf einem Gletscher, Seil über der Schulter, verschneite Gipfel dahinter",
           title: "Die Wand lesen, <em>dann bewegen</em>",
           text: "Bouldern ist Debugging mit dem ganzen Körper: beobachten, Hypothese aufstellen, durchziehen. Im Wetterstein und Karwendel wird daraus sorgfältige Risikoabwägung. Zuletzt groß: Ortler, 3.905 m.",
           reset: "Problem zurücksetzen",
@@ -551,6 +573,9 @@ consulting: {
         },
         road: {
           tag: "Straße · Rad",
+          proofLocked: "Zum Gipfel fahren, um den Abzug zu entwickeln",
+          proofDev: "Abzug entwickelt · öffnen",
+          alt1: "Selfie mit rotem Helm am Passschild des Timmelsjochs, Berge dahinter",
           title: "Jeder Meter aus <em>eigener Kraft</em>",
           text: "Isar-Runden zur Wartung, Timmelsjoch und Stilfser Joch für die echte Meditation. Längste Fahrt bisher: München → Wien, 430 km in 16 h 17 min Fahrzeit.",
           scrub: "Den Anstieg fahren",
@@ -559,6 +584,9 @@ consulting: {
         },
         cook: {
           tag: "Küche · Vegan",
+          proofLocked: "Die Pizza backen, um den Abzug zu entwickeln",
+          proofDev: "Abzug entwickelt · öffnen",
+          alt1: "Mit einer selbstgemachten Pizza und frischem Basilikum auf einem Holzbrett",
           title: "Meistens vegan, <em>immer am Experimentieren</em>",
           text: "Pflanzliche Küche ist die spannendere Einschränkung: Geschmack muss aufgebaut, Textur verdient werden. Signature: Mapo Tofu. Obsession: Pizzateig. Bau dir eine.",
           cheese: "Vegane Mozzarella",

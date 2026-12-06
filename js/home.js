@@ -17,7 +17,7 @@
   function applyTheme(theme) {
     themeToggle.querySelector('i').className = theme === 'dark' ? 'fa fa-sun' : 'fa fa-moon';
     themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    if (themeMeta) themeMeta.content = theme === 'dark' ? '#12111d' : '#f2ede2';
+    if (themeMeta) themeMeta.content = theme === 'dark' ? '#16101F' : '#F7F6F2';
   }
   applyTheme(document.documentElement.getAttribute('data-theme'));
   themeToggle.addEventListener('click', () => {
@@ -83,18 +83,21 @@
   const lbi = $('#lightbox-img');
   const lbDesc = $('#lightbox-desc');
   let lbIndex = 0;
+  let lbItems = null; // overrides the strip, e.g. for a proof print
+  const lbList = () => lbItems || livePhotos();
   let lastFocus = null;
 
   function showPhoto(i) {
-    const list = livePhotos();
+    const list = lbList();
     if (!list.length) return;
     lbIndex = (i + list.length) % list.length;
     lbi.src = list[lbIndex].src;
     lbi.alt = list[lbIndex].alt;
     lbDesc.textContent = list[lbIndex].alt || 'Photo';
   }
-  function openLightbox(i) {
-    if (!livePhotos().length) return;
+  function openLightbox(i, items = null) {
+    lbItems = items;
+    if (!lbList().length) return;
     lastFocus = document.activeElement;
     showPhoto(i);
     lb.classList.add('open');
@@ -103,6 +106,7 @@
   }
   function closeLightbox() {
     lb.classList.remove('open');
+    lbItems = null;
     lb.removeAttribute('aria-describedby');
     if (lastFocus) lastFocus.focus();
   }
@@ -112,6 +116,25 @@
     ph.addEventListener('click', open);
     ph.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
+  // Proof prints (Away from the keyboard): open once developed, tilt towards the pointer
+  $$('.proof').forEach(el => {
+    const open = () => {
+      if (!el.classList.contains('developed')) return;
+      const srcs = el.dataset.srcs.split(',');
+      const alts = [...el.querySelectorAll('.proof-alt')].map(s => s.textContent);
+      openLightbox(0, srcs.map((src, i) => ({ src, alt: alts[i] || '' })));
+    };
+    el.addEventListener('click', open);
+    if (RM) return;
+    el.addEventListener('pointermove', e => {
+      if (!el.classList.contains('developed')) return;
+      const r = el.querySelector('.print').getBoundingClientRect();
+      el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 18 + 'deg');
+      el.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -18 + 'deg');
+    });
+    el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+  });
+
   $('#lightbox-close').addEventListener('click', closeLightbox);
   $('#lightbox-prev').addEventListener('click', () => showPhoto(lbIndex - 1));
   $('#lightbox-next').addEventListener('click', () => showPhoto(lbIndex + 1));
@@ -126,7 +149,7 @@
   // Viewfinder tile: cycles through the archive, opens the frame it shows
   const finder = $('#finder');
   const finderCap = $('#finder-cap');
-  let finderIndex = 3; // start on the Dolomites
+  let finderIndex = 2; // start on the alpine hut
   const finderImgs = [];
   function finderShow(i) {
     const list = livePhotos();

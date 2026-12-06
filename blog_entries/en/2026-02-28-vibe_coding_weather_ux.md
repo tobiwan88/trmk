@@ -8,7 +8,7 @@ This Saturday, I tried to get LVGL running and build a basic UX with Claude. It 
 
 ## The Plan
 I drew the design of the UX I wanted to have and used it as a base for what to generate. There was already a placeholder, and first I wanted to check if it works.
-![Design](../img/ux_drawn.jpg)
+![Pencil sketch of the display layout: analog clock on the left, temperature and humidity readings on the right, menu bar at the bottom](../img/web/ux-drawn.webp)
 
 ## And Then There Was an Error
 
@@ -32,7 +32,7 @@ Frustrated, I searched for alternatives: Xvfb and x11vnc. I set them up, and now
 
 I then quickly compiled a Python script with SDL which worked, and then I built a Zephyr sample which also worked, pointing to the fact that something was missing in my setup. Using it as a reference, Claude figured out that certain calls were missing. Now the LVGL UI renders correctly.
 
-![Design](../img/ux_v1.jpg)
+![First rendered version of the display UI: analog clock, four sensor readings and a button row with MENU and Refresh](../img/web/ux-v1.webp)
 
 ## Conclusion
 

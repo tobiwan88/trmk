@@ -5,7 +5,15 @@ class I18n {
   }
 
   detectLanguage() {
-    // Priority: localStorage > browser setting > default
+    // Priority: URL ?lang= > localStorage > browser setting > default
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      if (urlLang && ['en', 'de'].includes(urlLang)) {
+        localStorage.setItem('preferredLanguage', urlLang);
+        return urlLang;
+      }
+    } catch (_) {}
+
     const stored = localStorage.getItem('preferredLanguage');
     if (stored && ['en', 'de'].includes(stored)) {
       return stored;

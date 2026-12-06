@@ -18,11 +18,11 @@ The first step was splitting the HTML and CSS out of the C code. It felt embarra
 Turns out having separate files also made the redesign of the UI much less painful. Who knew.
 
 
-![High level idea of the Display](../img/26_04_web1.png)
+![Weather station web dashboard with temperature, humidity, CO2 and VOC charts](../img/web/26-04-web1.webp)
 
-![High level idea of the Display](../img/26_04_web2.png)
+![Weather station configuration page with locations, sensor trigger, SNTP resync and registered sensors](../img/web/26-04-web2.webp)
 
-![High level idea of the Display](../img/26_04_ui.png)
+![Display UI in the Zephyr simulator: clock and sensor readings with warning icons](../img/web/26-04-ui.webp)
 
 ## Documentation First, Questions Later
 

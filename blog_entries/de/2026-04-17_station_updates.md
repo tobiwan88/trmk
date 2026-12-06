@@ -17,11 +17,11 @@ Der erste Schritt war, HTML und CSS aus dem C Code rauszuholen. Es war peinlich,
 
 Wer hätte gedacht, dass separate Dateien auch den UI-Redesign weniger schmerzhaft machen.
 
-![High Level Konzept des Displays](../img/26_04_web1.png)
+![Web-Dashboard der Wetterstation mit Diagrammen für Temperatur, Luftfeuchtigkeit, CO2 und VOC](../img/web/26-04-web1.webp)
 
-![High Level Konzept des Displays](../img/26_04_web2.png)
+![Konfigurationsseite der Wetterstation mit Orten, Sensor-Trigger, SNTP-Resync und registrierten Sensoren](../img/web/26-04-web2.webp)
 
-![High Level Konzept des Displays](../img/26_04_ui.png)
+![Display-Oberfläche im Zephyr-Simulator: Uhr und Sensorwerte mit Warnsymbolen](../img/web/26-04-ui.webp)
 
 ## Dokumentation zuerst, Fragen später
 

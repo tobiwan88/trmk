@@ -5,14 +5,14 @@
 
 /* -------- Design Tokens -------- */
 :root {
-  --deep-slate:   #1C2A38;
-  --slate-mid:    #2E4356;
-  --muted-steel:  #8CA3AF;
-  --alpine-teal:  #3AAFA9;
-  --teal-deep:    #2D8A85;
-  --warm-white:   #F0EDE8;
-  --bg-2:         #E8E4DD;
-  --trail-ember:  #D9552B;
+  --deep-slate:   #22182C;
+  --slate-mid:    #322440;
+  --muted-steel:  #7F748D;
+  --alpine-teal:  #00A859;
+  --teal-deep:    #008747;
+  --warm-white:   #F7F6F2;
+  --bg-2:         #EEECE6;
+  --trail-ember:  #FFB703;
 
   /* Semantic — light mode */
   --bg:       var(--warm-white);
@@ -20,14 +20,14 @@
   --ink:      var(--deep-slate);
   --ink-2:    var(--slate-mid);
   --ink-3:    var(--muted-steel);
-  --rule:     #D8D2C7;
-  --accent:   var(--alpine-teal);
-  --accent-2: var(--teal-deep);
-  --accent-bg: color-mix(in oklab, var(--alpine-teal) 14%, transparent);
+  --rule:     #DDD8E4;
+  --accent:   #D48800;
+  --accent-2: #B57300;
+  --accent-bg: color-mix(in oklab, #FFB703 16%, transparent);
 
-  --font-display: 'DM Sans', system-ui, sans-serif;
-  --font-body:    'DM Sans', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'Fira Code', ui-monospace, monospace;
   --font-hand:    'Caveat', cursive;
 
   --density: 0.88; /* compact */
@@ -46,13 +46,15 @@
 
 /* -------- Dark mode -------- */
 [data-theme="dark"] {
-  --bg:      #0F1923;
-  --bg-2:    #15222E;
-  --surface: var(--slate-mid);
+  --bg:      #16101F;
+  --bg-2:    #1D1529;
+  --surface: #22182C;
   --ink:     var(--warm-white);
-  --ink-2:   #CFD8DD;
-  --ink-3:   var(--muted-steel);
-  --rule:    #2A3C4C;
+  --ink-2:   #DBD5E3;
+  --ink-3:   #AEA4BA;
+  --rule:    #382B47;
+  --accent:  #FFB703;
+  --accent-2:#FFC42E;
 }
 
 [data-theme="dark"] body {

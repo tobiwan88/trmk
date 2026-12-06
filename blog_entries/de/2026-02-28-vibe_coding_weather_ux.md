@@ -8,7 +8,7 @@ Diesen Samstag habe ich versucht, LVGL zum Laufen zu bringen und eine einfache U
 
 ## Der Plan
 Ich habe das Design der gewünschten UX gezeichnet und als Basis für die Generierung verwendet. Es gab bereits einen Platzhalter, und zuerst wollte ich prüfen, ob es funktioniert.
-![Design](../img/ux_drawn.jpg)
+![Bleistiftskizze des Display-Layouts: analoge Uhr links, Temperatur- und Feuchtewerte rechts, Menüleiste unten](../img/web/ux-drawn.webp)
 
 ## Und dann kam der Fehler
 
@@ -32,7 +32,7 @@ Frustriert suchte ich nach Alternativen: Xvfb und x11vnc. Ich richtete sie ein, 
 
 Ich kompilierte dann schnell ein Python-Skript mit SDL, das funktionierte, und baute dann ein Zephyr-Sample, das ebenfalls funktionierte. Das deutete darauf hin, dass etwas in meinem Setup fehlte. Mit diesem als Referenz fand Claude heraus, dass bestimmte Aufrufe fehlten. Jetzt wird die LVGL-UI korrekt gerendert.
 
-![Design](../img/ux_v1.jpg)
+![Erste gerenderte Version der Display-Oberfläche: analoge Uhr, vier Sensorwerte und eine Tastenleiste mit MENU und Refresh](../img/web/ux-v1.webp)
 
 ## Fazit
 

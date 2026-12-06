@@ -6,4 +6,5 @@ dependencies = [
     "jinja2",
     "markdown",
     "pyyaml",
+    "pillow",
 ]

@@ -5,19 +5,19 @@ date: "2026-02-21"
 
 # Vibe Coding einer Wetterstation – Zephyr-Style
 
-![Me Vibing around](../img/PXL_20260222_103831977.jpg)
+![Beim Vibe-Coden](../img/web/pxl-20260222-103831977.webp)
 
 Nach der Modernisierung meiner Website und meines Blog-Workflows mit Claude wollte ich herausfinden, wie weit ich AI-unterstützte Entwicklung für ein echtes Embedded-Projekt treiben kann. Das Ziel: Eine Wetterstation mit Zephyr RTOS bauen, mit simuliertem Display und Fake-Sensordaten – alles orchestriert von Claude in einer echten „Vibe Coding“-Session.
 
 **Langfristig ist das Ziel, ein vollständiges Multi-Sensor-System zu schaffen – später auch auf echter Hardware. Claude soll nicht nur bei der Firmware helfen, sondern auch bei der Board-Auswahl (Devkit Phase 2) und später sogar bei Schaltplan- und PCB-Layout-Entwicklung (Phase 3) unterstützen. Die Idee: AI-Unterstützung maximal ausreizen, von der Simulation bis zum physischen Produkt.**
 
-![High level idea of the Display](../img/PXL_20260221_095505761.MP.jpg)
+![Grobe Idee für das Display](../img/web/pxl-20260221-095505761-mp.webp)
 
 Aktuell sind wir in **Phase 1: native_sim**. Der Fokus liegt auf dem Gateway mit Display – mindestens das LVGL-UI soll in der Simulation laufen, bevor es auf Hardware geht.
 
 ## Warum Zephyr und Vibe Coding?
 
-![My friend claude](../img/Screenshot 2026-02-22 at 11.42.02.png)
+![Mein Freund Claude](../img/web/screenshot-2026-02-22-at-11-42-02.webp)
 
 Zephyr ist ein modernes RTOS mit starker Modularität. Ich wollte mit der entkoppelten Architektur (zbus, mehrere Nodes etc.) experimentieren – und sehen, ob Claude mich schneller von der Idee zum laufenden Code bringt, mit weniger Overhead. Der Plan: Erst mit `native_sim` für schnelle Iteration starten, später auf echte Hardware wechseln. Als Referenz habe ich Claude auf [tiacsys/bridle](https://github.com/tiacsys/bridle) hingewiesen, ein gutes Zephyr-Starterprojekt.
 
@@ -60,8 +60,9 @@ Diese Version ist kompakt, erweiterbar und sicher für jeden Transport. Keine Po
 
 Ein weiterer früher Vorschlag war ein eng gekoppelter „Sensor Manager“, der alle Sensoren direkt verwaltet. Stattdessen sind wir auf einen entkoppelten Ansatz mit Zephyrs zbus gewechselt – jeder Sensor-Node publiziert seine Events unabhängig. Das macht das System modular und leicht erweiterbar.
 Ich habe auch einige Bilder als Ausgangspunkte für die Architektur hinzugefügt, und wir haben an ersten ADRs gearbeitet. Die muss ich noch besser reviewen – ich habe schon einige Dinge gefunden, die mir nicht gefallen, das Backlog wächst.
-![Network in the future](../img/PXL_20260221_094631791.jpg)
-![Zbus ideas](../img/PXL_20260221_095500635.jpg)
+![Das Netzwerk der Zukunft](../img/web/pxl-20260221-094631791.webp)
+
+![Zbus-Ideen](../img/web/pxl-20260221-095500635.webp)
 
 ### Was gut lief
 
@@ -69,7 +70,7 @@ Ich habe auch einige Bilder als Ausgangspunkte für die Architektur hinzugefügt
 - **Parallele Produktivität:** Während Claude Code generierte, konnte ich reviewen, testen oder sogar eine Radrunde drehen. Die AI übernahm Boilerplate und Routine, ich konnte mich auf das Design konzentrieren.
 - **Dokugenerierung:** Claude hat Architektur-Dokus automatisch erstellt und half, ein lebendiges `claude.md` für die Projektstruktur zu pflegen.
 
-![Native sim runs](../img/Screenshot 2026-02-22 at 11.45.18.png)
+![Native Simulation läuft](../img/web/screenshot-2026-02-22-at-11-45-18.webp)
 
 ### Die Herausforderungen
 

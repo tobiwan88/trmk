@@ -7,7 +7,8 @@
   <meta name="description" content="Technical advisory for embedded systems and IoT: radio choice, firmware architecture, certification and the full device lifecycle. Ask the right questions before you're locked in." data-i18n-content="meta.descriptionConsulting">
   <meta name="robots" content="index,follow">
   <meta name="author" content="Tobias R.M.K. Meyer">
-  <meta name="theme-color" content="#12111d">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F6F2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16101F">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -32,11 +33,14 @@
   <link rel="canonical" href="https://www.trmk.de/freelancing.html">
   <meta name="color-scheme" content="light dark">
 
-  <!-- Feeds -->
+  <!-- Feeds & AI / LLM discovery -->
   <link rel="alternate" type="application/rss+xml" title="Blog (English)" href="https://www.trmk.de/blog/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="Blog (Deutsch)" href="https://www.trmk.de/blog/feed-de.xml">
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="https://www.trmk.de/llms.txt">
+  <link rel="alternate" type="text/plain" title="LLM Full Context" href="https://www.trmk.de/llms-full.txt">
 
   <!-- Favicons & PWA -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -45,12 +49,12 @@
 
   <!-- Language metadata -->
   <link rel="alternate" hreflang="en" href="https://www.trmk.de/freelancing.html">
-  <link rel="alternate" hreflang="de" href="https://www.trmk.de/freelancing.html">
+  <link rel="alternate" hreflang="de" href="https://www.trmk.de/freelancing.html?lang=de">
   <link rel="alternate" hreflang="x-default" href="https://www.trmk.de/freelancing.html">
 
   <!-- Preload primary fonts -->
-  <link rel="preload" href="./fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Stylesheets (homepage.css provides the shared "Live Scope" tokens + components) -->
   <link rel="stylesheet" href="./css/fonts.css">
@@ -76,6 +80,7 @@
   "@type": "ProfessionalService",
   "@id": "https://www.trmk.de/freelancing.html#service",
   "name": "Tobias R.M.K. Meyer - Technical Advisory",
+  "alternateName": "TRMK Technical Advisory",
   "url": "https://www.trmk.de/freelancing.html",
   "image": "https://www.trmk.de/og/consulting.png",
   "description": "Technical advisory for embedded systems and IoT products: radio technology choice, firmware architecture, certification and the full device lifecycle, from concept through production.",
@@ -184,9 +189,19 @@
 <!-- ============== NAV ============== -->
 <nav class="site-nav" role="navigation" aria-label="Main navigation">
   <div class="wrap inner">
-    <a href="./index.html" class="nav-logo">
-      <span class="led" aria-hidden="true"></span>
-      <span>T.R.M.K / MEYER</span>
+    <a href="./index.html" class="nav-logo" aria-label="TRMK — Tobias R.M.K. Meyer">
+      <svg viewBox="0 0 640 160" role="img" aria-hidden="true">
+        <path fill="currentColor" d="M 24 28 H 136 V 54 H 94 V 132 H 66 V 54 H 24 Z"/>
+        <path fill="currentColor" d="M 156 28 H 222 C 246 28 260 41 260 61 C 260 76 251 86 236 90 L 264 132 H 231 L 207 94 H 184 V 132 H 156 Z M 184 52 V 72 H 217 C 227 72 232 68 232 62 C 232 56 227 52 217 52 Z"/>
+        <path fill="currentColor" d="M 284 28 H 318 L 352 88 L 386 28 H 420 V 132 H 393 V 73 L 361 126 H 343 L 311 73 V 132 H 284 Z"/>
+        <path fill="currentColor" d="M 446 28 H 474 V 132 H 446 Z M 474 72 L 512 42 L 528 60 L 492 80 Z M 474 88 L 492 80 L 528 100 L 512 118 Z"/>
+        <path stroke="#FFB703" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 520 51 L 552 30 H 584"/>
+        <circle cx="592" cy="30" r="11" fill="#FFB703"/>
+        <path stroke="#00A859" stroke-width="6" stroke-linecap="round" fill="none" d="M 510 80 H 584"/>
+        <circle cx="592" cy="80" r="11" fill="#00A859"/>
+        <path stroke="#0077E6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M 520 109 L 552 130 H 584"/>
+        <circle cx="592" cy="130" r="11" fill="#0077E6"/>
+      </svg>
     </a>
 
     <ul class="nav-links" id="nav-links" role="list">

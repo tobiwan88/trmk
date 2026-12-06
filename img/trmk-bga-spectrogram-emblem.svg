@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200" role="img" aria-label="TRMK BGA Dot Matrix to Spectrogram Emblem">
+  <defs>
+    <linearGradient id="specGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB703"/>
+      <stop offset="50%" stop-color="#FF5D8F"/>
+      <stop offset="100%" stop-color="#00A6FB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Column 1: Marigold Solar (Hardware / Constraint) -->
+  <g fill="#FFB703">
+    <circle cx="36" cy="36" r="10"/>
+    <circle cx="36" cy="68" r="10"/>
+    <circle cx="36" cy="100" r="10"/>
+    <circle cx="36" cy="132" r="10"/>
+    <circle cx="36" cy="164" r="10"/>
+  </g>
+
+  <!-- Column 2: Botanical Emerald (Signal / Field) -->
+  <g fill="#00A859">
+    <circle cx="76" cy="36" r="10"/>
+    <circle cx="76" cy="68" r="10"/>
+    <circle cx="76" cy="100" r="10"/>
+    <circle cx="76" cy="132" r="10"/>
+    <circle cx="76" cy="164" r="10"/>
+  </g>
+
+  <!-- Column 3: Cobalt Sky (Edge AI / Inference) -->
+  <g fill="#0077E6">
+    <circle cx="116" cy="36" r="10"/>
+    <circle cx="116" cy="68" r="10"/>
+    <circle cx="116" cy="100" r="10"/>
+    <circle cx="116" cy="132" r="10"/>
+    <circle cx="116" cy="164" r="10"/>
+  </g>
+
+  <!-- Transition lines into spectrogram -->
+  <g stroke="#22182C" stroke-opacity="0.22" stroke-width="2" fill="none">
+    <path d="M 126 36 C 155 36, 155 86, 182 86"/>
+    <path d="M 126 68 C 155 68, 155 93, 182 93"/>
+    <path d="M 126 100 H 182"/>
+    <path d="M 126 132 C 155 132, 155 107, 182 107"/>
+    <path d="M 126 164 C 155 164, 155 114, 182 114"/>
+  </g>
+
+  <!-- Spectrogram / Acoustic Waveform Bars (Variant 5D/6C style) -->
+  <g fill="url(#specGrad)">
+    <rect x="184" y="84" width="6" height="32" rx="3"/>
+    <rect x="196" y="72" width="6" height="56" rx="3"/>
+    <rect x="208" y="56" width="6" height="88" rx="3"/>
+    <rect x="220" y="78" width="6" height="44" rx="3"/>
+    <rect x="232" y="42" width="6" height="116" rx="3"/>
+    <rect x="244" y="64" width="6" height="72" rx="3"/>
+    <rect x="256" y="30" width="6" height="140" rx="3"/>
+    <rect x="268" y="54" width="6" height="92" rx="3"/>
+    <rect x="280" y="70" width="6" height="60" rx="3"/>
+    <rect x="292" y="48" width="6" height="104" rx="3"/>
+    <rect x="304" y="68" width="6" height="64" rx="3"/>
+    <rect x="316" y="82" width="6" height="36" rx="3"/>
+    <rect x="328" y="90" width="6" height="20" rx="3"/>
+    <rect x="340" y="95" width="6" height="10" rx="3"/>
+  </g>
+</svg>

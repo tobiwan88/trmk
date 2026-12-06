@@ -19,13 +19,23 @@
   // -------- theme colours --------
   const C = {};
   let G = 1; // glow strength: 1 at night, 0 on paper
-  let MONO = 'JetBrains Mono, monospace';
-  let DISP = 'Bricolage Grotesque, sans-serif';
+  let MONO = 'Fira Code, monospace';
+  let DISP = 'Sora, sans-serif';
   const themeHooks = [];
   function readTheme() {
     const cs = getComputedStyle(document.body);
     const v = n => cs.getPropertyValue(n).trim();
-    Object.assign(C, { night: v('--night'), panel: v('--panel'), rule: v('--hair'), paper: v('--paper'), dim: v('--dim'), phos: v('--phos'), moss: v('--moss') });
+    Object.assign(C, {
+      night: v('--night'),
+      panel: v('--panel'),
+      rule: v('--hair'),
+      paper: v('--paper'),
+      dim: v('--dim'),
+      phos: v('--phos'),
+      moss: v('--moss'),
+      yellow: v('--trmk-yellow') || '#FFB703',
+      blue: v('--trmk-blue') || '#0077E6'
+    });
     G = parseFloat(v('--glow')) || 0;
     MONO = v('--font-mono') || MONO;
     DISP = v('--display') || DISP;
@@ -367,6 +377,16 @@
     }
   });
 
+  /* ---------- proof prints: the real photo behind a channel develops once you finish it ---------- */
+  function proof(name) {
+    const el = $('#proof-' + name);
+    if (!el || el.classList.contains('developed')) return;
+    el.classList.add('developed');
+    el.setAttribute('aria-disabled', 'false');
+    if (!RM) { el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 800); }
+    tone(1800, .03, 'square', .035); tone(900, .06, 'square', .03, .05); // shutter
+  }
+
   /* ---------- 03a bouldering ---------- */
   const HOLDS = [[.5, .9], [.3, .75], [.63, .72], [.45, .6], [.78, .56], [.22, .5], [.56, .45], [.37, .34], [.72, .32], [.18, .22], [.5, .22], [.84, .16], [.56, .08]];
   const START = 0, TOPH = HOLDS.length - 1;
@@ -393,7 +413,7 @@
       const [a, b] = this.pos(lastI), [c, d] = this.pos(idx);
       if (Math.hypot(c - a, d - b) > this.reach()) { cl.bad = idx; cl.flash = 1; say('climbFar'); tone(150, .15, 'square', .03); return; }
       cl.route.push(idx); tone(330 + cl.route.length * 55, .12, 'triangle', .08);
-      if (idx === TOPH) { cl.done = true; cl.doneT = performance.now() / 1000; say('climbTop', { n: cl.route.length - 1 }); [523, 659, 784].forEach((f, i) => tone(f, .4, 'sine', .06, i * .09)); }
+      if (idx === TOPH) { proof('rock'); cl.done = true; cl.doneT = performance.now() / 1000; say('climbTop', { n: cl.route.length - 1 }); [523, 659, 784].forEach((f, i) => tone(f, .4, 'sine', .06, i * .09)); }
       else say('climbMove', { n: cl.route.length - 1 });
     },
     draw(dt, t) {
@@ -427,7 +447,7 @@
     $('#o-pos').textContent = nf(u * KM, 1) + ' km';
     $('#b-stat').innerHTML = T('bikeStat', { e: nf(Math.round(elev(u))), g: nf(g, 1) });
   }
-  bPos.addEventListener('input', () => { riding = false; bikeStat(); });
+  bPos.addEventListener('input', () => { riding = false; bikeStat(); if (+bPos.value >= 1000) proof('road'); });
   onText(bikeStat);
   $('#b-ride').addEventListener('click', () => { if (+bPos.value >= 1000) bPos.value = 0; riding = true; tone(392, .2, 'triangle', .05); });
   stage($('#cv-bike'), {
@@ -435,7 +455,7 @@
       const { ctx, w, h } = this; ctx.clearRect(0, 0, w, h);
       const L = 52, R = 14, Tp = 40, B = 36, emin = 500, emax = 1600;
       const X = u => L + u * (w - L - R), Y = e => Tp + (1 - (e - emin) / (emax - emin)) * (h - Tp - B);
-      if (riding) { const v = +bPos.value + dt * 1000 / (RM ? 3 : 9); bPos.value = Math.min(1000, v); bikeStat(); if (v >= 1000) { riding = false; [523, 659, 784, 1046].forEach((f, i) => tone(f, .35, 'sine', .05, i * .1)); } }
+      if (riding) { const v = +bPos.value + dt * 1000 / (RM ? 3 : 9); bPos.value = Math.min(1000, v); bikeStat(); if (v >= 1000) { riding = false; proof('road'); [523, 659, 784, 1046].forEach((f, i) => tone(f, .35, 'sine', .05, i * .1)); } }
       const u0 = bPos.value / 1000;
       mono(ctx, 10);
       for (const e of [600, 1000, 1400]) { const y = Y(e); ctx.strokeStyle = rgba(C.paper, .07); ctx.beginPath(); ctx.moveTo(L, y + .5); ctx.lineTo(w - R, y + .5); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(nf(e) + ' m', L - 6, y + 4); }
@@ -477,7 +497,7 @@
   stage($('#cv-pizza'), {
     draw(dt, t) {
       const { ctx, w, h } = this; ctx.clearRect(0, 0, w, h);
-      if (pz.baking) { pz.bake = Math.min(1, pz.bake + dt / (RM ? .6 : 2.6)); if (pz.bake >= 1) { pz.baking = false; tone(1318, .5, 'sine', .06); tone(1760, .6, 'sine', .03, .08); } }
+      if (pz.baking) { pz.bake = Math.min(1, pz.bake + dt / (RM ? .6 : 2.6)); if (pz.bake >= 1) { pz.baking = false; proof('cook'); tone(1318, .5, 'sine', .06); tone(1760, .6, 'sine', .03, .08); } }
       const R = Math.min(w, h) * .36, cx = w / 2, cy = h / 2, b = pz.bake;
       if (pz.baking || b > 0) { const gr = ctx.createRadialGradient(cx, cy, R, cx, cy, R * 1.6); gr.addColorStop(0, rgba(C.phos, .18 * (pz.baking ? 1 : b * .5))); gr.addColorStop(1, rgba(C.phos, 0)); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, R * 1.6, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(cx, cy + R * .08, R * 1.02, R * .98, 0, 0, Math.PI * 2); ctx.fill();
@@ -508,13 +528,40 @@
       const { w, h } = this; if (w < 10) return;
       const o = document.createElement('canvas'); o.width = Math.round(w); o.height = Math.round(h);
       const x = o.getContext('2d');
-      const fs = Math.min(w * .3, h * .78);
-      x.font = `780 ${fs}px ${DISP}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
-      x.fillText('trmk', w / 2, h / 2 + fs * .04);
-      const d = x.getImageData(0, 0, o.width, o.height).data, step = Math.max(4, Math.round(w / 190)), tg = [];
-      for (let yy = 0; yy < o.height; yy += step) for (let xx = 0; xx < o.width; xx += step) if (d[(yy * o.width + xx) * 4 + 3] > 128) tg.push([xx, yy]);
-      const cols = ['phos', 'phos', 'phos', 'moss', 'paper'];
-      this.parts = tg.slice(0, 2200).map((p, i) => { const old = this.parts[i]; return { x: old ? old.x : Math.random() * w, y: old ? old.y : Math.random() * h, vx: 0, vy: 0, tx: p[0], ty: p[1], c: cols[i % cols.length], ph: Math.random() * 6.28 }; });
+      const s = Math.min((w * .82) / 580, (h * .68) / 124);
+      const ox = w / 2 - 313 * s, oy = h / 2 - 80 * s;
+      x.save();
+      x.translate(ox, oy);
+      x.scale(s, s);
+      x.fillStyle = '#ffffff';
+      for (const p of [
+        'M 24 28 H 136 V 54 H 94 V 132 H 66 V 54 H 24 Z',
+        'M 156 28 H 222 C 246 28 260 41 260 61 C 260 76 251 86 236 90 L 264 132 H 231 L 207 94 H 184 V 132 H 156 Z M 184 52 V 72 H 217 C 227 72 232 68 232 62 C 232 56 227 52 217 52 Z',
+        'M 284 28 H 318 L 352 88 L 386 28 H 420 V 132 H 393 V 73 L 361 126 H 343 L 311 73 V 132 H 284 Z',
+        'M 446 28 H 474 V 132 H 446 Z M 474 72 L 512 42 L 528 60 L 492 80 Z M 474 88 L 492 80 L 528 100 L 512 118 Z'
+      ]) x.fill(new Path2D(p));
+      x.lineWidth = 7; x.lineCap = 'round'; x.lineJoin = 'round';
+      const nodes = [
+        { p: 'M 520 51 L 552 30 H 584', cy: 30, c: '#ffb703' },
+        { p: 'M 510 80 H 584', cy: 80, c: '#00a859' },
+        { p: 'M 520 109 L 552 130 H 584', cy: 130, c: '#0077e6' }
+      ];
+      for (const n of nodes) {
+        x.strokeStyle = n.c; x.stroke(new Path2D(n.p));
+        x.fillStyle = n.c; x.beginPath(); x.arc(592, n.cy, 11.5, 0, Math.PI * 2); x.fill();
+      }
+      x.restore();
+      const d = x.getImageData(0, 0, o.width, o.height).data, step = Math.max(3, Math.round(w / 220)), tg = [];
+      for (let yy = 0; yy < o.height; yy += step) {
+        for (let xx = 0; xx < o.width; xx += step) {
+          const idx = (yy * o.width + xx) * 4;
+          if (d[idx + 3] <= 128) continue;
+          const r = d[idx], g = d[idx + 1], b = d[idx + 2];
+          const col = (r > 200 && g > 200 && b > 200) ? 'paper' : (r > 200 && g > 140 && b < 80) ? 'yellow' : (g > 130 && r < 80 && b < 140) ? 'moss' : 'blue';
+          tg.push([xx, yy, col]);
+        }
+      }
+      this.parts = tg.slice(0, 2800).map((p, i) => { const old = this.parts[i]; return { x: old ? old.x : Math.random() * w, y: old ? old.y : Math.random() * h, vx: 0, vy: 0, tx: p[0], ty: p[1], c: p[2], ph: Math.random() * 6.28 }; });
       if (RM) this.parts.forEach(p => { p.x = p.tx; p.y = p.ty; });
     },
     resize() { this.rebuild(); },

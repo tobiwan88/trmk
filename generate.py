@@ -6,6 +6,7 @@ from collections import defaultdict
 import jinja2
 import markdown
 import yaml
+from PIL import Image
 import html
 import json
 import math
@@ -74,21 +75,41 @@ def json_ld(data):
     return json.dumps(data, ensure_ascii=False, indent=2).replace('</', '<\\/')
 
 def post_json_ld(post, page_url):
+    author_ref = {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        "name": SITE_AUTHOR,
+        "alternateName": ["TRMK", "T.R.M.K. Meyer", "Tobias Meyer"],
+        "url": f"{SITE_URL}/",
+    }
     return json_ld({
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": html.unescape(post["title"]),
-        "description": html.unescape(post["description"]),
-        "datePublished": post["date"],
-        "inLanguage": post["lang"],
-        "wordCount": post["words"],
-        "timeRequired": f"PT{post['minutes']}M",
-        "url": page_url,
-        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
-        "image": OG_IMAGE_URL,
-        "author": {"@type": "Person", "@id": PERSON_ID, "name": SITE_AUTHOR, "url": f"{SITE_URL}/"},
-        "publisher": {"@type": "Person", "@id": PERSON_ID, "name": SITE_AUTHOR, "url": f"{SITE_URL}/"},
-        "isPartOf": {"@type": "Blog", "@id": f"{SITE_URL}/blog/#blog"},
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "headline": html.unescape(post["title"]),
+                "description": html.unescape(post["description"]),
+                "datePublished": post["date"],
+                "dateModified": post.get("updated") or post["date"],
+                "inLanguage": post["lang"],
+                "wordCount": post["words"],
+                "timeRequired": f"PT{post['minutes']}M",
+                "url": page_url,
+                "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+                "image": OG_IMAGE_URL,
+                "author": author_ref,
+                "publisher": author_ref,
+                "isPartOf": {"@type": "Blog", "@id": f"{SITE_URL}/blog/#blog"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "TRMK", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE_URL}/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": html.unescape(post["title"]), "item": page_url},
+                ],
+            },
+        ],
     })
 
 def group_articles(posts):
@@ -159,6 +180,25 @@ def wrap_figures(html_content):
 
 def add_lazy_loading(html_content):
     return re.sub(r'<img(?![^>]*loading=)', '<img loading="lazy"', html_content)
+
+def add_image_dimensions(html_content):
+    """Add width/height from the image file (src is relative to blog/) to prevent layout shift."""
+    def repl(m):
+        tag = m.group(0)
+        if re.search(r'\swidth=', tag):
+            return tag
+        src = re.search(r'src="([^"]+)"', tag)
+        if not src or re.match(r'[a-z]+:|//', src.group(1)):
+            return tag
+        path = os.path.normpath(os.path.join(OUTPUT_DIR, src.group(1)))
+        try:
+            with Image.open(path) as im:
+                w, h = im.size
+        except OSError:
+            print(f"Warning: image not found or unreadable: {path}")
+            return tag
+        return tag.replace('<img', f'<img width="{w}" height="{h}"', 1)
+    return re.sub(r'<img[^>]*>', repl, html_content)
 
 def build_hreflang_entries(post, page_url):
     entries = []
@@ -328,6 +368,7 @@ def main():
             html_content = drop_title_heading(html_content, title)
             html_content = demote_headings(html_content)
             html_content = add_lazy_loading(html_content)
+            html_content = add_image_dimensions(html_content)
             html_content = wrap_figures(html_content)
             html_content = wrap_code_blocks(html_content)
             words = len(strip_html(html_content).split())
@@ -336,9 +377,11 @@ def main():
                 "title": title,
                 "words": words,
                 "minutes": reading_minutes(html_content),
-                "date": frontmatter.get("date", "No Date"),
+                "date": str(frontmatter.get("date", "No Date")),
+                "updated": str(frontmatter.get("updated", frontmatter.get("date", "No Date"))),
                 "description": description,
                 "content": html_content,
+                "raw_md": md_content.strip(),
                 "slug": url_slug,
                 "base_slug": base_slug,
                 "lang": lang,
@@ -394,7 +437,7 @@ def main():
         newest_url = f"{SITE_URL}/blog/{newest_post['slug']}.html"
         hreflang_entries = [
             {'lang': 'en', 'url': f"{SITE_URL}/blog/"},
-            {'lang': 'de', 'url': f"{SITE_URL}/blog/"},
+            {'lang': 'de', 'url': f"{SITE_URL}/blog/?lang=de"},
             {'lang': 'x-default', 'url': f"{SITE_URL}/blog/"},
         ]
         context = build_page_context(
@@ -433,7 +476,7 @@ def main():
     archive_url = f"{SITE_URL}/blog/archive.html"
     hreflang_entries = [
         {'lang': 'en', 'url': archive_url},
-        {'lang': 'de', 'url': archive_url},
+        {'lang': 'de', 'url': f"{archive_url}?lang=de"},
         {'lang': 'x-default', 'url': archive_url},
     ]
     context = build_page_context(
@@ -459,12 +502,28 @@ def main():
         with open(os.path.join(OUTPUT_DIR, FEED_INFO[lang]["file"]), "w", encoding="utf-8") as f:
             f.write(generate_feed(lang, posts_by_lang.get(lang, [])))
 
-    # llms.txt: plain-text site summary for AI agents (skipped if the template is absent)
+    # llms.txt & llms-full.txt: plain-text summary + full Markdown corpus for AI agents
     llms_written = False
     if os.path.exists(os.path.join(TEMPLATES_DIR, "llms.txt")):
-        llms = env.get_template("llms.txt").render(posts=posts_by_lang.get("en", []), site_url=SITE_URL)
+        en_corpus = posts_by_lang.get("en", [])
+        llms = env.get_template("llms.txt").render(posts=en_corpus, site_url=SITE_URL)
         with open("llms.txt", "w", encoding="utf-8") as f:
             f.write(llms)
+
+        full_sections = [llms.rstrip(), "", "---", "", "## Full Blog Articles (English)"]
+        for p in en_corpus:
+            full_sections.append("")
+            full_sections.append(f"### {p['title']}")
+            full_sections.append(f"- URL: {SITE_URL}/blog/{p['slug']}.html")
+            full_sections.append(f"- Published: {p['date']} · {p['minutes']} min read")
+            if "de" in p.get("translations", {}):
+                full_sections.append(f"- German version: {SITE_URL}/blog/{p['translations']['de']['slug']}.html")
+            full_sections.append("")
+            full_sections.append(p.get("raw_md", ""))
+            full_sections.append("")
+            full_sections.append("---")
+        with open("llms-full.txt", "w", encoding="utf-8") as f:
+            f.write("\n".join(full_sections) + "\n")
         llms_written = True
 
     if os.path.exists(STATIC_DIR):

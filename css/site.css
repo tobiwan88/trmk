@@ -32,9 +32,16 @@
   color: var(--ink);
   letter-spacing: 0.06em;
   text-decoration: none;
+  transition: opacity 0.15s ease;
 }
 
-.nav-logo:hover { color: var(--ink); }
+.nav-logo:hover { color: var(--ink); opacity: 0.88; }
+
+.nav-logo svg {
+  height: 28px;
+  width: auto;
+  display: block;
+}
 
 .led {
   width: 8px;
